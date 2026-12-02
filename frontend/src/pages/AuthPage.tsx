@@ -1,6 +1,8 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ArrowRight,
+  Eye,
+  EyeOff,
   Lock,
   Mail,
   Moon,
@@ -10,7 +12,9 @@ import {
   User,
 } from "lucide-react";
 import { extractApiError } from "../api/client";
+import { fetchHealth } from "../api/systemApi";
 import { ErrorBanner } from "../components/common/PanelState";
+import { StatusBadge } from "../components/common/StatusBadge";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
 
@@ -27,8 +31,18 @@ export function AuthPage() {
   const [fullName, setFullName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [apiHealthy, setApiHealthy] = useState<"checking" | "healthy" | "offline">(
+    "checking"
+  );
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    void fetchHealth()
+      .then((res) => setApiHealthy(res.status === "healthy" ? "healthy" : "offline"))
+      .catch(() => setApiHealthy("offline"));
+  }, []);
 
   const switchMode = (nextMode: AuthMode) => {
     setMode(nextMode);
@@ -65,8 +79,19 @@ export function AuthPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col justify-center bg-slate-50 px-4 py-10 text-slate-900 dark:bg-navy-950 dark:text-slate-100">
-      <div className="absolute right-5 top-5">
+    <div className="relative flex min-h-screen flex-col justify-center overflow-hidden bg-slate-50 px-4 py-10 text-slate-900 dark:bg-navy-950 dark:text-slate-100">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-blue-500/10 via-violet-500/5 to-transparent" />
+      <div className="absolute right-5 top-5 flex items-center gap-2.5">
+        <StatusBadge
+          status={apiHealthy === "checking" ? "initialized" : apiHealthy}
+          label={
+            apiHealthy === "checking"
+              ? "Checking API"
+              : apiHealthy === "healthy"
+              ? "API Connected"
+              : "API Offline"
+          }
+        />
         <button
           type="button"
           onClick={toggleTheme}
@@ -123,7 +148,10 @@ export function AuthPage() {
 
           {error && (
             <div className="mb-4">
-              <ErrorBanner message={error} />
+              <ErrorBanner
+                title={mode === "login" ? "Sign In Failed" : "Registration Error"}
+                message={error}
+              />
             </div>
           )}
 
@@ -140,7 +168,7 @@ export function AuthPage() {
                     required
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder="researcher or name@domain.com"
+                    placeholder="Siri or siri@domain.com"
                     className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                   />
                 </div>
@@ -155,7 +183,7 @@ export function AuthPage() {
                     type="text"
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Adhil K"
+                    placeholder="Siri"
                     className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                   />
                 </div>
@@ -171,7 +199,7 @@ export function AuthPage() {
                       minLength={3}
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
-                      placeholder="adhil_research"
+                      placeholder="siri"
                       className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                     />
                   </div>
@@ -202,14 +230,26 @@ export function AuthPage() {
               <div className="relative">
                 <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   required
-                  minLength={8}
+                  minLength={6}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 8 characters"
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
+                  placeholder="Minimum 6 characters"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-10 text-sm text-slate-900 outline-none transition focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                >
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
+                </button>
               </div>
             </div>
 
@@ -223,7 +263,7 @@ export function AuthPage() {
                   <input
                     type="password"
                     required
-                    minLength={8}
+                    minLength={6}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"

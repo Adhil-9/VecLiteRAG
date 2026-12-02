@@ -61,6 +61,7 @@ function DashboardShell() {
             loading={loading}
             error={error}
             onRetry={() => void loadSystemTelemetry()}
+            onNavigate={setActiveSection}
           />
         );
       case "chat":

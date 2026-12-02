@@ -14,17 +14,22 @@ export function LoadingState({ message = "Loading telemetry..." }: { message?: s
 
 interface ErrorBannerProps {
   message: string;
+  title?: string;
   onRetry?: () => void;
 }
 
-export function ErrorBanner({ message, onRetry }: ErrorBannerProps) {
+export function ErrorBanner({
+  message,
+  title = "Notice",
+  onRetry,
+}: ErrorBannerProps) {
   return (
     <div className="flex flex-col justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 sm:flex-row sm:items-center">
       <div className="flex items-start gap-3">
         <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-500" />
         <div>
           <p className="text-sm font-semibold text-rose-700 dark:text-rose-300">
-            Backend Connection Notice
+            {title}
           </p>
           <p className="text-xs text-rose-600 dark:text-rose-200/80">
             {message}

@@ -27,7 +27,7 @@ import { BenchmarkComparisonChart } from "../components/charts/BenchmarkComparis
 import { MetricCard } from "../components/common/MetricCard";
 import { EmptyState, ErrorBanner, LoadingState } from "../components/common/PanelState";
 import { StatusBadge } from "../components/common/StatusBadge";
-import type { HealthResponse, OverviewMetrics } from "../types/system";
+import type { HealthResponse, NavSectionId, OverviewMetrics } from "../types/system";
 
 interface OverviewPageProps {
   health: HealthResponse | null;
@@ -35,6 +35,7 @@ interface OverviewPageProps {
   loading: boolean;
   error: string | null;
   onRetry: () => void;
+  onNavigate?: (section: NavSectionId) => void;
 }
 
 export function OverviewPage({
@@ -43,6 +44,7 @@ export function OverviewPage({
   loading,
   error,
   onRetry,
+  onNavigate,
 }: OverviewPageProps) {
   if (loading && !overview && !health) {
     return <LoadingState message="Connecting to VecLiteRAG Django backend..." />;
@@ -76,12 +78,18 @@ export function OverviewPage({
 
   return (
     <div className="space-y-6">
-      {error && <ErrorBanner message={error} onRetry={onRetry} />}
+      {error && (
+        <ErrorBanner
+          title="Backend Connection Notice"
+          message={error}
+          onRetry={onRetry}
+        />
+      )}
 
       {/* Top Hero Banner */}
       <section className="rounded-2xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-blue-50/60 p-6 shadow-sm dark:border-navy-700/80 dark:from-navy-900 dark:via-navy-900 dark:to-blue-950/30">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div className="space-y-1.5">
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+          <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-1 text-xs font-medium text-blue-600 dark:text-blue-400">
               <Zap className="h-3.5 w-3.5" />
               Adaptive Latency-Aware RAG Framework
@@ -90,17 +98,44 @@ export function OverviewPage({
               VecLiteRAG System Overview
             </h2>
             <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-              Modular Django REST + React TypeScript foundation connected to live host telemetry.
-              Document ingestion, PGVector indexing, Ollama Qwen 2.5 inference, and Redis adaptive
-              optimization are staged across Phases 2–10.
+              Real-time operational telemetry across PDF ingestion, PGVector similarity retrieval,
+              Ollama Qwen 2.5 inference, Redis caching, and adaptive Top-K optimization.
             </p>
+            {onNavigate && (
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate("chat")}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:from-blue-500 hover:to-violet-500"
+                >
+                  <MessageSquare className="h-3.5 w-3.5" />
+                  Open AI Chat
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate("documents")}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-navy-700 dark:bg-navy-800 dark:text-slate-200 dark:hover:bg-navy-700"
+                >
+                  <FileText className="h-3.5 w-3.5 text-blue-500" />
+                  Upload PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate("analytics")}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 dark:border-navy-700 dark:bg-navy-800 dark:text-slate-200 dark:hover:bg-navy-700"
+                >
+                  <Activity className="h-3.5 w-3.5 text-violet-500" />
+                  Run Benchmark
+                </button>
+              </div>
+            )}
           </div>
 
           {health && (
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 self-start lg:self-center">
               <StatusBadge status={health.status} label={`Backend ${health.status}`} />
               <span className="rounded-full border border-slate-200 bg-white px-3 py-1 font-mono text-xs text-slate-600 dark:border-navy-700 dark:bg-navy-800 dark:text-slate-300">
-                Top-K Default: {overview?.active_top_k ?? 5}
+                Active Top-K: {overview?.active_top_k ?? 5}
               </span>
             </div>
           )}
@@ -112,7 +147,7 @@ export function OverviewPage({
         <MetricCard
           title="Total Documents"
           value={overview ? String(overview.total_documents) : "—"}
-          subtitle="Indexed PDFs (ingestion added in Phase 3)"
+          subtitle="Uploaded PDF documents in your corpus"
           icon={FileText}
           accent="blue"
           loading={loading && !overview}
@@ -120,7 +155,7 @@ export function OverviewPage({
         <MetricCard
           title="Total Queries"
           value={overview ? String(overview.total_queries) : "—"}
-          subtitle="Executed RAG queries (chat added in Phase 5)"
+          subtitle="Executed RAG and cached queries"
           icon={MessageSquare}
           accent="violet"
           loading={loading && !overview}
@@ -144,7 +179,7 @@ export function OverviewPage({
               ? `${overview.cache_hit_rate.toFixed(1)}%`
               : "No cache traffic"
           }
-          subtitle="Redis semantic/query cache efficiency (Phase 6)"
+          subtitle="Redis query cache hit efficiency"
           icon={Layers}
           accent="emerald"
           loading={loading && !overview}

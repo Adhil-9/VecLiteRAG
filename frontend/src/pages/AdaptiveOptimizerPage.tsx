@@ -269,7 +269,7 @@ export function AdaptiveOptimizerPage() {
                   onChange={(e) =>
                     setFormPolicy({ ...formPolicy, normal_top_k: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm dark:border-navy-700 dark:bg-navy-950"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                 />
               </div>
               <div>
@@ -284,7 +284,7 @@ export function AdaptiveOptimizerPage() {
                   onChange={(e) =>
                     setFormPolicy({ ...formPolicy, moderate_top_k: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm dark:border-navy-700 dark:bg-navy-950"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                 />
               </div>
               <div>
@@ -299,7 +299,7 @@ export function AdaptiveOptimizerPage() {
                   onChange={(e) =>
                     setFormPolicy({ ...formPolicy, high_top_k: Number(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm dark:border-navy-700 dark:bg-navy-950"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                 />
               </div>
               <div>
@@ -316,7 +316,7 @@ export function AdaptiveOptimizerPage() {
                       cache_ttl_seconds: Number(e.target.value),
                     })
                   }
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm dark:border-navy-700 dark:bg-navy-950"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                 />
               </div>
               <div>
@@ -333,7 +333,7 @@ export function AdaptiveOptimizerPage() {
                       cpu_moderate_threshold: Number(e.target.value),
                     })
                   }
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm dark:border-navy-700 dark:bg-navy-950"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                 />
               </div>
               <div>
@@ -350,7 +350,7 @@ export function AdaptiveOptimizerPage() {
                       cpu_high_threshold: Number(e.target.value),
                     })
                   }
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm dark:border-navy-700 dark:bg-navy-950"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                 />
               </div>
               <div>
@@ -367,7 +367,7 @@ export function AdaptiveOptimizerPage() {
                       latency_moderate_threshold_ms: Number(e.target.value),
                     })
                   }
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm dark:border-navy-700 dark:bg-navy-950"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                 />
               </div>
               <div>
@@ -384,7 +384,7 @@ export function AdaptiveOptimizerPage() {
                       latency_high_threshold_ms: Number(e.target.value),
                     })
                   }
-                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm dark:border-navy-700 dark:bg-navy-950"
+                  className="w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm text-slate-900 outline-none focus:border-blue-500 dark:border-navy-700 dark:bg-navy-950 dark:text-white"
                 />
               </div>
             </div>

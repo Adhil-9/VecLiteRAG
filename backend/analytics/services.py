@@ -310,7 +310,7 @@ def get_system_health() -> dict[str, Any]:
     return {
         "status": "healthy" if db_connected else "degraded",
         "service": "VecLiteRAG Backend API",
-        "phase": "Phase 7 - Latency & Resource Monitoring",
+        "phase": "v1.0 - Adaptive RAG Framework",
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "runtime": {
             "python_version": platform.python_version(),

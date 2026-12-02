@@ -34,7 +34,7 @@ export function Sidebar({
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-slate-200 bg-white transition-all duration-200 dark:border-navy-800 dark:bg-navy-900 lg:static ${
+        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-slate-200 bg-white transition-all duration-200 dark:border-navy-800 dark:bg-navy-900 lg:sticky lg:top-0 lg:h-screen ${
           collapsed ? "lg:w-[76px]" : "lg:w-64"
         } ${mobileOpen ? "w-64 translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
       >
@@ -97,7 +97,12 @@ export function Sidebar({
         </nav>
 
         {/* Collapse Footer */}
-        <div className="hidden border-t border-slate-200 p-3 dark:border-navy-800 lg:block">
+        <div className="hidden space-y-2 border-t border-slate-200 p-3 dark:border-navy-800 lg:block">
+          {!collapsed && (
+            <div className="rounded-lg border border-slate-200/80 bg-slate-50 px-3 py-2 font-mono text-[10px] text-slate-500 dark:border-navy-800 dark:bg-navy-950/70 dark:text-slate-400">
+              PGVector · Redis · Ollama
+            </div>
+          )}
           <button
             type="button"
             onClick={onToggleCollapse}

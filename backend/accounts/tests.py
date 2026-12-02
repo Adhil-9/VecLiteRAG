@@ -69,6 +69,31 @@ class AccountsAuthTests(TestCase):
         )
         self.assertEqual(bad_resp.status_code, 400)
 
+        # 5-character password must fail, 6-character password must succeed
+        short_resp = self.client.post(
+            self.register_url,
+            {
+                "username": "shortuser",
+                "email": "short@example.com",
+                "password": "abc12",
+                "confirm_password": "abc12",
+            },
+            format="json",
+        )
+        self.assertEqual(short_resp.status_code, 400)
+
+        six_char_resp = self.client.post(
+            self.register_url,
+            {
+                "username": "siri_user",
+                "email": "siri@example.com",
+                "password": "Siri!9",
+                "confirm_password": "Siri!9",
+            },
+            format="json",
+        )
+        self.assertEqual(six_char_resp.status_code, 201)
+
         payload = self._register_sample_user()
         self.assertEqual(payload["user"]["username"], "adhil_dev")
         self.assertIn("access", payload["tokens"])

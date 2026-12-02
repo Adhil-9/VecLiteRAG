@@ -36,7 +36,7 @@ export function MetricCard({
           {loading ? (
             <div className="h-8 w-24 animate-pulse rounded-md bg-slate-200 dark:bg-navy-800" />
           ) : (
-            <p className="font-mono text-2xl font-semibold tracking-tight text-slate-900 dark:text-white">
+            <p className="font-mono text-2xl font-semibold tabular-nums tracking-tight text-slate-900 dark:text-white">
               {value}
             </p>
           )}
